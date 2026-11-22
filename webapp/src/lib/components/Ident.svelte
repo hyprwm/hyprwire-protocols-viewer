@@ -5,4 +5,7 @@
 	const parts = $derived(name.split('_'));
 </script>
 
-{#each parts as part, i (i)}{#if i}_<wbr />{/if}{part}{/each}
+<!-- the span keeps it one box, flex parents would otherwise make each part an item -->
+<span>
+	{#each parts as part, i (i)}{#if i}_<wbr />{/if}{part}{/each}
+</span>
