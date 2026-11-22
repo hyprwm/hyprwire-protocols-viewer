@@ -8,6 +8,9 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+
+	/** absolute path to the hyprwire-protocols checkout, see vite.config.ts */
+	const __HW_PROTOCOLS_DIR__: string;
 }
 
 export {};
