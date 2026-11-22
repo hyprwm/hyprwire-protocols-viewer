@@ -2,6 +2,7 @@
 	import { enumId, enumValueId } from '../protocol/anchors';
 	import type { Enum } from '../protocol/types';
 	import Ident from './Ident.svelte';
+	import RichText from './RichText.svelte';
 
 	let { spec }: { spec: Enum } = $props();
 
@@ -21,7 +22,7 @@
 					<tr id={enumValueId(spec.name, value.name)}>
 						<td><code>{value.idx}</code></td>
 						<td><code>{value.name}</code></td>
-						<td>{value.description}</td>
+						<td><RichText text={value.description} /></td>
 					</tr>
 				{/each}
 			</tbody>

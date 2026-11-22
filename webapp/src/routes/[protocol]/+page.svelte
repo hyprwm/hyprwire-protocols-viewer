@@ -4,7 +4,7 @@
 	import EnumSection from '#lib/components/EnumSection.svelte';
 	import Ident from '#lib/components/Ident.svelte';
 	import ObjectSection from '#lib/components/ObjectSection.svelte';
-	import { objectId } from '#lib/protocol/anchors.ts';
+	import { enumId, methodId, objectId } from '#lib/protocol/anchors.ts';
 	import { setLinks } from '#lib/protocol/links.ts';
 	import type { PageProps } from './$types';
 
@@ -14,14 +14,26 @@
 
 	const protocol = $derived(data.protocol);
 
+	function href(owner: string, id: string) {
+		const page = owner === data.protocol.name ? '' : resolve('/[protocol]', { protocol: owner });
+		return `${page}#${id}`;
+	}
+
 	setLinks({
 		object(name) {
-			const owner = data.objects[name];
+			const object = data.objects[name];
+			return object && href(object.protocol, objectId(name));
+		},
 
-			if (!owner) return undefined;
+		method(object, name) {
+			const owner = data.objects[object];
+			return owner?.methods.includes(name)
+				? href(owner.protocol, methodId(object, name))
+				: undefined;
+		},
 
-			const page = owner === data.protocol.name ? '' : resolve('/[protocol]', { protocol: owner });
-			return `${page}#${objectId(name)}`;
+		enum(name) {
+			return data.protocol.enums.some((e) => e.name === name) ? `#${enumId(name)}` : undefined;
 		}
 	});
 </script>

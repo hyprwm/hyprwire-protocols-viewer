@@ -11,9 +11,14 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	if (!protocol) error(404, `There is no protocol named ${params.protocol}`);
 
-	// object name -> name of the protocol defining it, for cross-protocol links
-	const objects: Record<string, string> = Object.fromEntries(
-		protocols.flatMap((p) => p.objects.map((o) => [o.name, p.name]))
+	// every object with its protocol and method names, for cross-protocol links
+	const objects: Record<string, { protocol: string; methods: string[] }> = Object.fromEntries(
+		protocols.flatMap((p) =>
+			p.objects.map((o) => [
+				o.name,
+				{ protocol: p.name, methods: [...o.c2s, ...o.s2c].map((m) => m.name) }
+			])
+		)
 	);
 
 	return { protocol, objects };

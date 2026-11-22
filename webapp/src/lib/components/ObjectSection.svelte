@@ -25,7 +25,7 @@
 		<p class="summary">{object.summary}</p>
 	{/if}
 
-	<Description text={object.description} />
+	<Description text={object.description} scope={{ object: object.name }} />
 
 	{#each directions as direction (direction.title)}
 		{#if direction.methods.length}

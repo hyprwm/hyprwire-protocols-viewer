@@ -2,12 +2,14 @@
 	import { methodId } from '../protocol/anchors';
 	import type { Method } from '../protocol/types';
 	import Description from './Description.svelte';
+	import RichText from './RichText.svelte';
 	import Signature from './Signature.svelte';
 	import TypeRef from './TypeRef.svelte';
 
 	let { object, method }: { object: string; method: Method } = $props();
 
 	const id = $derived(methodId(object, method.name));
+	const scope = $derived({ object, args: method.args.map((a) => a.name) });
 </script>
 
 <article class="method {method.direction}" {id}>
@@ -30,7 +32,7 @@
 		<p class="summary">{method.summary}</p>
 	{/if}
 
-	<Description text={method.description} />
+	<Description text={method.description} {scope} />
 
 	{#if method.args.length}
 		<div class="table-wrap">
@@ -43,7 +45,7 @@
 						<tr>
 							<td><code>{arg.name}</code></td>
 							<td><TypeRef {arg} /></td>
-							<td>{arg.summary}</td>
+							<td><RichText text={arg.summary} {scope} /></td>
 						</tr>
 					{/each}
 				</tbody>

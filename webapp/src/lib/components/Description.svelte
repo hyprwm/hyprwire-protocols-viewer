@@ -1,11 +1,14 @@
 <script lang="ts">
-	let { text }: { text: string } = $props();
+	import type { Scope } from '../protocol/tokens';
+	import RichText from './RichText.svelte';
+
+	let { text, scope }: { text: string; scope?: Scope } = $props();
 
 	const paragraphs = $derived(text ? text.split(/\n\s*\n/) : []);
 </script>
 
 {#each paragraphs as paragraph, i (i)}
-	<p>{paragraph}</p>
+	<p><RichText text={paragraph} {scope} /></p>
 {/each}
 
 <style>
