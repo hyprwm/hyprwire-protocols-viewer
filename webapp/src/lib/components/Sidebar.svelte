@@ -98,8 +98,8 @@
 	}
 
 	a[aria-current='page'] {
-		color: var(--accent);
-		background: var(--bg-hover);
+		color: var(--text);
+		background: var(--selection);
 		font-weight: 700;
 	}
 

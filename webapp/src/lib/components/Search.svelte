@@ -175,7 +175,7 @@
 	}
 
 	[aria-selected='true'] a {
-		background: var(--bg-hover);
+		background: var(--selection);
 	}
 
 	.kind {
