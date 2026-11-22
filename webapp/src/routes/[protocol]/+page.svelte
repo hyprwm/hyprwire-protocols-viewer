@@ -4,6 +4,7 @@
 	import EnumSection from '#lib/components/EnumSection.svelte';
 	import Ident from '#lib/components/Ident.svelte';
 	import ObjectSection from '#lib/components/ObjectSection.svelte';
+	import Outline from '#lib/components/Outline.svelte';
 	import { enumId, methodId, objectId } from '#lib/protocol/anchors.ts';
 	import { setLinks } from '#lib/protocol/links.ts';
 	import type { PageProps } from './$types';
@@ -42,47 +43,73 @@
 	<title>{protocol.name} · hyprwire protocols</title>
 </svelte:head>
 
-<article class="protocol">
-	<header>
-		{#if protocol.group}
-			<div class="group">{protocol.group}</div>
+<div class="page">
+	<article class="protocol">
+		<header>
+			{#if protocol.group}
+				<div class="group">{protocol.group}</div>
+			{/if}
+
+			<h1>
+				<Ident name={protocol.name} />
+				<span class="badge">v{protocol.version}</span>
+			</h1>
+
+			<a class="source" href="{SOURCE_REPO}/{protocol.source}">View XML source ↗</a>
+
+			<Description text={protocol.description} />
+		</header>
+
+		{#each protocol.objects as object (object.name)}
+			<ObjectSection {object} />
+		{/each}
+
+		{#if protocol.enums.length}
+			<section class="enums" id="enums">
+				<h2>Enums</h2>
+
+				{#each protocol.enums as spec (spec.name)}
+					<EnumSection {spec} />
+				{/each}
+			</section>
 		{/if}
 
-		<h1>
-			<Ident name={protocol.name} />
-			<span class="badge">v{protocol.version}</span>
-		</h1>
+		{#if protocol.copyright}
+			<details class="copyright">
+				<summary>Copyright</summary>
+				<pre>{protocol.copyright}</pre>
+			</details>
+		{/if}
+	</article>
 
-		<a class="source" href="{SOURCE_REPO}/{protocol.source}">View XML source ↗</a>
-
-		<Description text={protocol.description} />
-	</header>
-
-	{#each protocol.objects as object (object.name)}
-		<ObjectSection {object} />
-	{/each}
-
-	{#if protocol.enums.length}
-		<section class="enums">
-			<h2>Enums</h2>
-
-			{#each protocol.enums as spec (spec.name)}
-				<EnumSection {spec} />
-			{/each}
-		</section>
-	{/if}
-
-	{#if protocol.copyright}
-		<details class="copyright">
-			<summary>Copyright</summary>
-			<pre>{protocol.copyright}</pre>
-		</details>
-	{/if}
-</article>
+	<aside class="outline">
+		<Outline {protocol} />
+	</aside>
+</div>
 
 <style>
-	.protocol {
-		max-width: 60rem;
+	.page {
+		display: grid;
+		grid-template-columns: minmax(0, 60rem) 15rem;
+		gap: 3rem;
+	}
+
+	.outline {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+		max-height: calc(100vh - 4rem);
+		overflow-y: auto;
+	}
+
+	@media (width < 1280px) {
+		.page {
+			grid-template-columns: minmax(0, 60rem);
+		}
+
+		.outline {
+			display: none;
+		}
 	}
 
 	.group {
