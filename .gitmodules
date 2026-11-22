@@ -1,0 +1,3 @@
+[submodule "subprojects/hyprwire-protocols"]
+	path = subprojects/hyprwire-protocols
+	url = https://github.com/hyprwm/hyprwire-protocols
