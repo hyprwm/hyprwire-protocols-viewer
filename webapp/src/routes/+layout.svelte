@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import Search from '#lib/components/Search.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { afterNavigate } from '$app/navigation';
@@ -25,6 +26,7 @@
 			<a class="brand" href={resolve('/')}>hyprwire <span>protocols</span></a>
 
 			<div class="actions">
+				<Search />
 				<ThemeToggle />
 
 				<button
@@ -74,8 +76,9 @@
 
 	.brand {
 		font-family: var(--font-mono);
-		font-size: 1.1rem;
+		font-size: 1rem;
 		font-weight: 700;
+		white-space: nowrap;
 		color: var(--text);
 		text-decoration: none;
 	}
