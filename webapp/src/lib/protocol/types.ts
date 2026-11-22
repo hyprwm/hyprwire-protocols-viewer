@@ -55,6 +55,11 @@ export interface ProtocolSpec {
 	enums: Enum[];
 }
 
+export interface NavGroup {
+	name: string;
+	protocols: string[];
+}
+
 export interface Protocol extends ProtocolSpec {
 	/** subdirectory within protocols/, e.g. hyprtavern */
 	group: string;
