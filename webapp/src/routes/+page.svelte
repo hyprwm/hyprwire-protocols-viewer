@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -12,6 +13,10 @@
 
 <ul>
 	{#each data.protocols as protocol (protocol.name)}
-		<li>{protocol.group}/{protocol.name}</li>
+		<li>
+			<a href={resolve('/[protocol]', { protocol: protocol.name })}>
+				{protocol.group}/{protocol.name}
+			</a>
+		</li>
 	{/each}
 </ul>

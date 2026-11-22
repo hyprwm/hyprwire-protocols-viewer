@@ -63,3 +63,45 @@ kbd {
 :target {
 	scroll-margin-top: 1rem;
 }
+
+table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+th {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-align: left;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+th,
+td {
+	padding: 0.35rem 1rem 0.35rem 0;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+	border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+	border-bottom: none;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+.badge {
+	padding: 0 0.5em;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 400;
+	color: var(--text-muted);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+}
