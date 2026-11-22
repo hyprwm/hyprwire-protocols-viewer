@@ -90,7 +90,7 @@
 <style>
 	.page {
 		display: grid;
-		grid-template-columns: minmax(0, 60rem) 15rem;
+		grid-template-columns: minmax(0, 1fr) 15rem;
 		gap: 3rem;
 	}
 
@@ -104,7 +104,7 @@
 
 	@media (width < 1280px) {
 		.page {
-			grid-template-columns: minmax(0, 60rem);
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.outline {
