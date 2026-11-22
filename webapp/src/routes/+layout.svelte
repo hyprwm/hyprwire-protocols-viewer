@@ -2,6 +2,7 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import Sidebar from '#lib/components/Sidebar.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
@@ -23,14 +24,18 @@
 		<div class="top">
 			<a class="brand" href={resolve('/')}>hyprwire <span>protocols</span></a>
 
-			<button
-				class="menu"
-				aria-label="Toggle navigation"
-				aria-expanded={navOpen}
-				onclick={() => (navOpen = !navOpen)}
-			>
-				☰
-			</button>
+			<div class="actions">
+				<ThemeToggle />
+
+				<button
+					class="menu"
+					aria-label="Toggle navigation"
+					aria-expanded={navOpen}
+					onclick={() => (navOpen = !navOpen)}
+				>
+					☰
+				</button>
+			</div>
 		</div>
 
 		<div class="nav" class:open={navOpen}>
@@ -77,6 +82,11 @@
 
 	.brand span {
 		color: var(--accent);
+	}
+
+	.actions {
+		display: flex;
+		gap: 0.4rem;
 	}
 
 	.menu {
