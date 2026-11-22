@@ -5,7 +5,7 @@
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -17,7 +17,10 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<!-- sizes keeps chrome from preferring the ico over the svg -->
+	<link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
+	<link rel="icon" href={favicon} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 </svelte:head>
 
 <div class="app">
