@@ -4,6 +4,10 @@
 	let { data }: PageProps = $props();
 </script>
 
+<svelte:head>
+	<title>hyprwire protocols</title>
+</svelte:head>
+
 <h1>hyprwire protocols</h1>
 
 <ul>
